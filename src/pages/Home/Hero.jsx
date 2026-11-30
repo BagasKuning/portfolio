@@ -47,18 +47,6 @@ export default function Hero() {
           ))}
         </h1>
 
-        <div className="hero-meta hero-fade" style={{ "--d": "0.9s" }}>
-          <p>
-            <span className="live-dot" aria-hidden="true" />
-            Software engineer at SupportSeller
-          </p>
-          <p className="hero-tagline">
-            A full-stack developer who turns product needs into software{" "}
-            <em>that holds up in production.</em>
-          </p>
-          <p className="hero-meta-end">Medan, Indonesia</p>
-        </div>
-
         <figure className="hero-art hero-fade" style={{ "--d": "1.05s" }}>
           <div className="art-canvas" ref={artRef} aria-hidden="true">
             <span className="art-layer art-sky" />
@@ -71,7 +59,6 @@ export default function Hero() {
             <span className="art-grain" />
           </div>
           <figcaption>
-            <span>Fig. 01 — Holding up in production</span>
             <span>CSS on screen, 2026</span>
           </figcaption>
         </figure>

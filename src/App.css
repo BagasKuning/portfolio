@@ -194,55 +194,6 @@ em {
   width: 0.18em;
 }
 
-.hero-meta {
-  display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
-  align-items: baseline;
-  gap: 12px 32px;
-  margin-top: clamp(14px, 1.6vw, 22px);
-  padding-top: 14px;
-  border-top: 1px solid var(--line-strong);
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.55;
-}
-.hero-meta p {
-  display: flex;
-  align-items: center;
-  margin: 0;
-}
-.hero-meta .hero-tagline {
-  display: block;
-  color: var(--ink-soft);
-}
-.hero-tagline em {
-  color: var(--accent);
-  font-size: 1.12em;
-}
-.hero-meta-end {
-  justify-content: flex-end;
-}
-.live-dot {
-  position: relative;
-  flex: 0 0 auto;
-  width: 16px;
-  height: 16px;
-  margin-right: 10px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-}
-.live-dot::before,
-.live-dot::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.live-dot::after {
-  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) 1.4s infinite;
-}
-
 /* Framed "painting": a mat around a canvas of layered CSS shapes.
    Uses a fixed palette so it reads as the same artwork in both themes. */
 .hero-art {
@@ -369,7 +320,7 @@ em {
 }
 .hero-art figcaption {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   margin-top: 12px;
   color: var(--muted);
@@ -402,9 +353,6 @@ em {
 }
 @keyframes cloud-drift {
   to { left: 40%; }
-}
-@keyframes ping {
-  75%, 100% { transform: scale(2.6); opacity: 0; }
 }
 
 /* ───────────── Sections ───────────── */
@@ -459,60 +407,16 @@ em {
   font-size: 15px;
   line-height: 1.75;
 }
-.about-copy .about-lead {
-  margin-bottom: 24px;
+.about-lead {
+  margin: 0;
   color: var(--ink);
-  font-size: clamp(19px, 1.7vw, 22px);
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-.toolkit {
-  padding: 10px 28px 14px;
-}
-.card-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font: 400 10.5px/1.5 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.card-head .accent {
-  color: var(--accent);
-}
-.toolkit-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.toolkit-list li {
-  display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 8px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-}
-.toolkit-list li:last-child {
-  border-bottom: 0;
-}
-.toolkit-list .num {
-  padding-top: 3px;
-  color: var(--accent);
-  font: 500 11px var(--mono);
-}
-.toolkit-list h3 {
-  margin: 0 0 6px;
-  font-size: 15.5px;
-  font-weight: 500;
-}
-.toolkit-list p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.6;
+.about-copy p:last-child {
+  margin-bottom: 0;
 }
 
 /* Work */
@@ -861,30 +765,13 @@ a.row-link:hover .row-cta span {
   .site-nav-inner {
     height: 56px;
   }
-  .hero-meta {
-    grid-template-columns: 1fr auto;
-  }
-  .hero-meta .hero-tagline {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
   .hero {
     --nav-h: 57px;
-  }
-  .hero-art figcaption span:last-child {
-    display: none;
   }
   .section-head,
   .practice-head {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-  .card-head {
-    flex-direction: column;
-    gap: 4px;
-  }
-  .toolkit {
-    padding-inline: 20px;
   }
   .footer-email-icon {
     width: 44px;
