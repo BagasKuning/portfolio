@@ -147,107 +147,87 @@ em {
 }
 
 /* ───────────── Hero ───────────── */
-/* fills the rest of the first screen below the in-flow navbar */
+/* The hero fills exactly one screen below the navbar (60px + 1px border);
+   the painting takes whatever height the name and meta row leave. */
 .hero {
-  --nav-h: 60px;
-  min-height: calc(100vh - var(--nav-h));
-  min-height: calc(100svh - var(--nav-h));
+  --nav-h: 61px;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid-faint) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-faint) 1px, transparent 1px);
-  background-size: 10px 10px;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  padding-block: clamp(20px, 3vw, 40px) clamp(16px, 2vw, 28px);
 }
-
-/* ───────────── Hero stage ───────────── */
-.hero-stage {
-  --mx: 50%;
-  --my: 30%;
-  position: relative;
+.hero-inner {
+  /* lets the name size itself to the container width (cqi units) */
+  container-type: inline-size;
   flex: 1;
   display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  isolation: isolate;
+  flex-direction: column;
 }
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.hero-glow {
-  position: absolute;
-  /* wide, flat ellipse hugging the top edge of the stage */
-  top: -62%;
-  left: -30%;
-  right: -30%;
-  height: 115%;
-  background: radial-gradient(
-    ellipse 50% 50% at 50% 50%,
-    var(--glow-core) 0%,
-    var(--glow) 45%,
-    transparent 75%
-  );
-  filter: blur(18px);
-  opacity: 0;
-  transform-origin: 50% 0;
-  animation:
-    glow-in 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
-    glow-breathe 9s ease-in-out 1.8s infinite;
-}
-.hero-spot {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    380px circle at var(--mx) var(--my),
-    color-mix(in srgb, var(--accent) 11%, transparent),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-.hero-stage:hover .hero-spot {
-  opacity: 1;
-}
-/* film grain over the glow */
-.hero-grain {
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: var(--grain);
-  mix-blend-mode: multiply;
-  /* only where the glow is, so the rest of the stage stays clean */
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
-  mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
-}
-.hero-content {
-  width: 100%;
-  padding-top: 96px;
-  padding-bottom: clamp(48px, 8vh, 88px);
-}
-.hero-eyebrow {
+
+/* Giant name that spans the full content width */
+.hero-name {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
+  justify-content: space-between;
   margin: 0;
-  color: var(--ink-soft);
-  font: 400 12px/1.5 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  overflow: hidden;
+  /* room for the glyphs while they slide up from below */
+  padding-top: 0.06em;
+  font-family: var(--serif);
+  font-weight: 400;
+  /* the name is ~5.8em wide in Instrument Serif; 16.4cqi nearly fills the
+     row and space-between spreads the small remainder evenly */
+  font-size: 16.4cqi;
+  line-height: 0.86;
+  white-space: nowrap;
 }
-.hero-eyebrow .sep,
-.hero-eyebrow .dim {
+.name-char,
+.name-gap {
+  display: inline-block;
+}
+.name-char {
+  transform: translateY(105%);
+  animation: rise 1.1s cubic-bezier(0.2, 0.75, 0.1, 1)
+    calc(0.15s + var(--i) * 0.045s) forwards;
+}
+.name-gap {
+  width: 0.18em;
+}
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: baseline;
+  gap: 12px 32px;
+  margin-top: clamp(14px, 1.6vw, 22px);
+  padding-top: 14px;
+  border-top: 1px solid var(--line-strong);
   color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.hero-meta p {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+.hero-meta .hero-tagline {
+  display: block;
+  color: var(--ink-soft);
+}
+.hero-tagline em {
+  color: var(--accent);
+  font-size: 1.12em;
+}
+.hero-meta-end {
+  justify-content: flex-end;
 }
 .live-dot {
   position: relative;
-  width: 20px;
-  height: 20px;
-  margin-right: 2px;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
@@ -255,100 +235,177 @@ em {
 .live-dot::after {
   content: "";
   position: absolute;
-  inset: 6px;
+  inset: 5px;
   border-radius: 50%;
   background: var(--accent);
 }
 .live-dot::after {
-  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) 1.2s infinite;
+  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) 1.4s infinite;
 }
-.hero-title {
-  margin: 26px 0 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(36px, 4.9vw, 70px);
-  line-height: 1.06;
-  letter-spacing: -0.012em;
+
+/* Framed "painting": a mat around a canvas of layered CSS shapes.
+   Uses a fixed palette so it reads as the same artwork in both themes. */
+.hero-art {
+  /* the mat around the painting */
+  margin: clamp(20px, 2.4vw, 32px) 0 0;
+  padding: clamp(10px, 1.8vw, 24px) clamp(10px, 1.8vw, 24px) 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
-.line-mask {
-  display: block;
+.art-canvas {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  flex: 1;
+  min-height: 260px;
   overflow: hidden;
-  /* room for descenders and the italic overhang, which overflow would clip */
-  padding: 0 0.12em 0.1em 0;
-  margin-bottom: -0.08em;
+  background: #2b1e18;
+  clip-path: inset(100% 0 0 0);
+  animation: curtain 1.4s cubic-bezier(0.7, 0, 0.2, 1) 0.6s forwards;
 }
-.line {
+.art-layer {
+  position: absolute;
   display: block;
-  /* on narrow screens a phrase wraps; balance avoids one-word orphans */
-  text-wrap: balance;
-  transform: translateY(110%);
-  animation: line-up 1.05s cubic-bezier(0.2, 0.75, 0.1, 1) var(--d, 0s) forwards;
+  /* parallax uses `translate`, intro uses `transform`, so they don't clash */
+  translate: calc(var(--px) * var(--depth, 0px)) calc(var(--py) * var(--depth, 0px));
+  transition: translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.line.accent {
-  color: var(--accent);
-  font-style: italic;
+.art-sky {
+  inset: -10%;
+  --depth: 8px;
+  background: linear-gradient(
+    180deg,
+    #f0c3a8 0%,
+    #d99a92 28%,
+    #9c6a7c 52%,
+    #3b2a33 78%
+  );
 }
+.art-sun {
+  --depth: 14px;
+  top: 10%;
+  left: 60%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd27a 0%, #ff8a3d 45%, rgba(255, 106, 61, 0) 70%);
+  filter: blur(4px);
+  animation: sun-pulse 7s ease-in-out infinite;
+}
+.art-cloud {
+  --depth: 20px;
+  top: 14%;
+  left: -30%;
+  width: 90%;
+  height: 16%;
+  border-radius: 50%;
+  background: rgba(250, 236, 220, 0.55);
+  filter: blur(22px);
+  animation: cloud-drift 26s ease-in-out infinite alternate;
+}
+.art-hill-back {
+  --depth: 18px;
+  bottom: -2%;
+  left: -20%;
+  width: 140%;
+  height: 62%;
+  border-radius: 55% 45% 0 0 / 70% 60% 0 0;
+  background: linear-gradient(180deg, #2f4a4a, #1c2c2d);
+  transform: translateY(40%);
+  animation: rise 1.6s cubic-bezier(0.2, 0.75, 0.1, 1) 1.1s forwards;
+}
+.art-hill-mid {
+  --depth: 30px;
+  bottom: -2%;
+  left: -12%;
+  width: 92%;
+  height: 46%;
+  border-radius: 40% 60% 0 0 / 85% 70% 0 0;
+  background: linear-gradient(170deg, #b8402f, #6e2324 70%);
+  transform: translateY(50%);
+  animation: rise 1.6s cubic-bezier(0.2, 0.75, 0.1, 1) 1.25s forwards;
+}
+.art-hill-front {
+  --depth: 46px;
+  bottom: -4%;
+  right: -16%;
+  width: 78%;
+  height: 32%;
+  border-radius: 62% 38% 0 0 / 95% 80% 0 0;
+  background: linear-gradient(160deg, #ff7a45, #d24e2c 60%, #9e3524);
+  transform: translateY(60%);
+  animation: rise 1.6s cubic-bezier(0.2, 0.75, 0.1, 1) 1.4s forwards;
+}
+/* a single dry-brush stroke across the sky */
+.art-stroke {
+  --depth: 24px;
+  top: 33%;
+  left: 8%;
+  width: 46%;
+  height: 3.2%;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 232, 212, 0.75) 20%,
+    rgba(245, 232, 212, 0.6) 75%,
+    transparent
+  );
+  rotate: -9deg;
+  filter: blur(0.6px);
+  opacity: 0;
+  animation: fade-in 1.2s ease 1.8s forwards;
+}
+.art-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.hero-art figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  color: var(--muted);
+  font: 400 11px/1.5 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .hero-fade {
   opacity: 0;
   transform: translateY(14px);
   animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) forwards;
 }
-.stack-strip {
-  border-block: 1px solid var(--line);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-.stack-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-.stack-strip:hover .stack-track {
-  animation-play-state: paused;
-}
-.stack-track ul {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.stack-track li {
-  padding: 18px 0;
-  color: var(--muted);
-  font: 400 11.5px/1 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.stack-track li::after {
-  content: "/";
-  margin: 0 28px;
-  color: var(--accent);
-  opacity: 0.6;
-}
 
+@keyframes rise {
+  to { transform: none; }
+}
+@keyframes fade-in {
+  to { opacity: 1; }
+}
 @keyframes fade-up {
   to { opacity: 1; transform: none; }
 }
-@keyframes line-up {
-  to { transform: none; }
+@keyframes curtain {
+  to { clip-path: inset(0 0 0 0); }
 }
-@keyframes glow-in {
-  from { opacity: 0; transform: scaleY(0.6); }
-  to { opacity: 1; transform: none; }
+@keyframes sun-pulse {
+  0%, 100% { scale: 1; opacity: 1; }
+  50% { scale: 1.08; opacity: 0.85; }
 }
-@keyframes glow-breathe {
-  0%, 100% { opacity: 1; transform: none; }
-  50% { opacity: 0.8; transform: scale(1.04, 1.12); }
+@keyframes cloud-drift {
+  to { left: 40%; }
 }
 @keyframes ping {
   75%, 100% { transform: scale(2.6); opacity: 0; }
 }
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
 
 /* ───────────── Sections ───────────── */
 .section {
@@ -804,18 +861,18 @@ a.row-link:hover .row-cta span {
   .site-nav-inner {
     height: 56px;
   }
+  .hero-meta {
+    grid-template-columns: 1fr auto;
+  }
+  .hero-meta .hero-tagline {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
   .hero {
-    --nav-h: 56px;
+    --nav-h: 57px;
   }
-  .hero-content {
-    padding-top: 72px;
-    padding-bottom: 48px;
-  }
-  .hero-eyebrow {
-    font-size: 10.5px;
-  }
-  .hero-title {
-    margin: 20px 0 0;
+  .hero-art figcaption span:last-child {
+    display: none;
   }
   .section-head,
   .practice-head {
@@ -846,15 +903,19 @@ a.row-link:hover .row-cta span {
   html {
     scroll-behavior: auto;
   }
-  .hero-glow,
-  .line,
+  .name-char,
+  .art-layer,
   .hero-fade {
     opacity: 1;
     transform: none;
     animation: none;
   }
-  .stack-track {
+  .art-canvas {
+    clip-path: none;
     animation: none;
+  }
+  .art-stroke {
+    opacity: 1;
   }
   *,
   *::before,
