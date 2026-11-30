@@ -1,3 +1,5 @@
+import Reveal from "../../components/Reveal";
+
 const capabilities = [
   {
     number: "01",
@@ -23,59 +25,54 @@ const capabilities = [
 
 export default function About() {
   return (
-    <section className="about-section" id="about">
-      <div className="about-lead">
-        <p className="eyebrow">
-          A little about me <span> / 03</span>
-        </p>
-        <h2>
-          Engineering with
-          <br />
-          the <em>whole product</em>
-          <br />
-          in mind.
-        </h2>
-      </div>
-      <div className="about-copy">
-        <p className="about-main">
-          I’m Dwi Bagaskara, a full-stack developer based in Medan, Indonesia.
-        </p>
-        <p>
-          I enjoy understanding how a product works, finding the practical
-          problem to solve, and carrying a feature from its first requirement
-          through implementation and production. My day-to-day work crosses
-          frontend, backend, databases, and integrations.
-        </p>
-        <p>
-          I value clear, maintainable solutions that fit the product need. I’m
-          continuing to deepen my engineering fundamentals while building useful
-          software with a team.
-        </p>
-        <a
-          className="text-link"
-          href="/cv_dwi-bagaskara.pdf"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Read my resume <span>↗</span>
-        </a>
-      </div>
-      <div className="capability-list">
-        <div className="capability-heading">
-          <span>Working toolkit</span>
-          <span>Practical experience across</span>
+    <section className="section section-snug-bottom" id="about">
+      <div className="container">
+        <Reveal>
+          <p className="kicker">01 — About me</p>
+          <h2 className="section-title">
+            Engineering with the whole
+            <br />
+            product <em>in mind.</em>
+          </h2>
+        </Reveal>
+
+        <div className="about-grid">
+          <Reveal className="about-copy" delay={80}>
+            <p className="about-lead">
+              I’m Dwi Bagaskara, a full-stack developer based in Medan,
+              Indonesia.
+            </p>
+            <p>
+              I enjoy understanding how a product works, finding the practical
+              problem to solve, and carrying a feature from its first
+              requirement through implementation and production. My day-to-day
+              work crosses frontend, backend, databases, and integrations.
+            </p>
+            <p>
+              I value clear, maintainable solutions that fit the product need.
+              I’m continuing to deepen my engineering fundamentals while
+              building useful software with a team.
+            </p>
+          </Reveal>
+
+          <Reveal className="card toolkit" delay={160}>
+            <div className="card-head">
+              <span className="accent">Working toolkit</span>
+              <span>Practical experience across</span>
+            </div>
+            <ul className="toolkit-list">
+              {capabilities.map((item) => (
+                <li key={item.number}>
+                  <span className="num">{item.number}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.items}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
-        {capabilities.map((item) => (
-          <div className="capability-row" key={item.number}>
-            <span className="cap-number">{item.number}</span>
-            <h3>{item.title}</h3>
-            <p>{item.items}</p>
-          </div>
-        ))}
-        <p className="capability-footnote">
-          A snapshot of tools I’ve worked with; depth varies by technology and
-          project.
-        </p>
       </div>
     </section>
   );

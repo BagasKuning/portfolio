@@ -1,19 +1,22 @@
+import Reveal from "../../components/Reveal";
+
 const roles = [
   {
-    dates: "NOV 2024 — NOW",
+    dates: "Nov 2024 — Now",
     role: "Software Engineer",
     company: "SupportSeller",
-    description: "Developing and maintaining production SaaS features across frontend and backend, including browser automation, platform integrations, account management, and application data.",
+    description:
+      "Developing and maintaining production SaaS features across frontend and backend, including browser automation, platform integrations, account management, and application data.",
     current: true,
   },
   {
-    dates: "FEB 2024 — APR 2024",
+    dates: "Feb 2024 — Apr 2024",
     role: "Software Development Intern",
     company: "PT. Metaversal Teknologi Digital",
     description: "Professional internship experience in software development.",
   },
   {
-    dates: "NOV 2023 — FEB 2024",
+    dates: "Nov 2023 — Feb 2024",
     role: "Software Development Intern",
     company: "Nino911",
     description: "Professional internship experience in software development.",
@@ -22,21 +25,36 @@ const roles = [
 
 export default function Experience() {
   return (
-    <section className="experience-section" id="experience">
-      <div className="experience-intro"><p className="eyebrow">Experience <span> / 04</span></p><h2>Learning through<br /><em>real products.</em></h2></div>
-      <div className="experience-list">
-        {roles.map((item, index) => (
-          <article className="experience-row" key={item.company}>
-            <span className="experience-number">0{index + 1}</span>
-            <div className="experience-details">
-              <p className="experience-date">{item.dates}{item.current && <span className="current-label">CURRENT</span>}</p>
-              <h3>{item.role}</h3>
-              <p className="experience-company">{item.company}</p>
-              <p className="experience-description">{item.description}</p>
-            </div>
-            <span className="experience-arrow" aria-hidden="true">↗</span>
-          </article>
-        ))}
+    <section className="section section-tight" id="experience">
+      <div className="container">
+        <Reveal className="section-head">
+          <div>
+            <p className="kicker">03 — Experience</p>
+            <h2 className="section-title">
+              Learning through
+              <br />
+              <em>real products.</em>
+            </h2>
+          </div>
+        </Reveal>
+
+        <ul className="row-list">
+          {roles.map((item, index) => (
+            <Reveal as="li" key={item.company} delay={index * 70}>
+              <article className="row-link experience-row">
+                <span className="row-label">{item.dates}</span>
+                <span className="row-title">
+                  {item.role}
+                  <small>{item.company}</small>
+                </span>
+                <span className="row-desc">{item.description}</span>
+                <span className="row-cta">
+                  {item.current ? <span className="badge">Current</span> : null}
+                </span>
+              </article>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );

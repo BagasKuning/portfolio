@@ -1,67 +1,97 @@
+import { useEffect, useRef } from "react";
+
+const headline = [
+  { text: "Hi! I’m Dwi Bagaskara, a full-stack developer" },
+  { text: "who turns product needs into software" },
+  { text: "that holds up in production.", accent: true },
+];
+
+const stack = [
+  "TypeScript",
+  "Vue / Nuxt",
+  "React",
+  "Node.js",
+  "PostgreSQL",
+  "Prisma",
+  "Redis",
+  "Puppeteer",
+  "Chrome Extensions",
+  "Docker",
+];
+
 export default function Hero() {
+  const stageRef = useRef(null);
+
+  // The spotlight follows the pointer. Written to CSS variables inside rAF
+  // so React never re-renders on mouse move.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+    let frame = 0;
+    const onMove = (event) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = stage.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        stage.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        stage.style.setProperty("--my", `${y.toFixed(1)}%`);
+      });
+    };
+    stage.addEventListener("pointermove", onMove);
+    return () => {
+      cancelAnimationFrame(frame);
+      stage.removeEventListener("pointermove", onMove);
+    };
+  }, []);
+
   return (
-    <header className="hero" id="top">
-      <div className="hero-wipe" aria-hidden="true" />
-      <div className="site-nav">
-        <a className="wordmark" href="#top" aria-label="Dwi Bagaskara, home">
-          <img src="/favicon.svg" alt="" />
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a
-            className="nav-resume"
-            href="/cv_dwi-bagaskara.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Resume <span>↗</span>
-          </a>
-        </nav>
-      </div>
+    <section className="hero" id="top">
+      <div className="hero-stage" ref={stageRef}>
+        <div className="hero-bg" aria-hidden="true">
+          <span className="hero-glow" />
+          <span className="hero-spot" />
+          <span className="hero-grain" />
+        </div>
 
-      <div className="hero-grid">
-        <div className="hero-copy hero-enter">
-          <p className="eyebrow">
-            <span className="status-dot" /> Full-stack developer{" "}
-            <span className="eyebrow-location">— Medan, Indonesia</span>
+        <div className="container hero-content">
+          <p className="hero-eyebrow hero-fade" style={{ "--d": "0.2s" }}>
+            <span className="live-dot" aria-hidden="true" />
+            Software engineer at SupportSeller
+            <span className="sep">·</span>
+            <span className="dim">Medan, Indonesia</span>
           </p>
-          <h1>
-            I build software
-            <br />
-            for <em>real work.</em>
-          </h1>
-          <div className="hero-bottom">
-            <p className="hero-intro">
-              I turn product needs into working features, from the interface to
-              the database and the integrations in between.
-            </p>
-            {/* <a className="text-link" href="#work">
-              Explore selected work <span>↓</span>
-            </a> */}
-          </div>
-        </div>
 
-        <div className="hero-art hero-enter hero-enter-late" aria-hidden="true">
-          <span className="hero-art-index">BK / 01</span>
-          <span className="hero-art-ring" />
-          <span className="hero-art-cross">+</span>
-          <span className="hero-art-caption">
-            Ideas into
-            <br />
-            working software
-          </span>
+          <h1 className="hero-title">
+            {headline.map((line, index) => (
+              <span className="line-mask" key={line.text}>
+                <span
+                  className={`line ${line.accent ? "accent" : ""}`}
+                  style={{ "--d": `${0.35 + index * 0.13}s` }}
+                >
+                  {line.text}
+                </span>
+              </span>
+            ))}
+          </h1>
+
         </div>
       </div>
-      <div className="hero-index hero-enter hero-enter-later">
-        <span>Portfolio / 2026</span>
-        <span>
-          <a className="explore-link" href="#work">
-            Explore selected work <span className="relative -top-1">↓</span>
-          </a>
-        </span>
+
+      <div className="stack-strip">
+        <div className="stack-track" aria-label="Tech stack">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1}>
+              {stack.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
-    </header>
+    </section>
   );
 }

@@ -1,23 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --paper: #f3f1eb;
-  --paper-dark: #e9e6de;
-  --ink: #171916;
-  --muted: #6d7069;
-  --line: #c9c8c0;
-  --accent: #e14836;
-  --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
-  --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+/* Theme tokens. Dark is the default; [data-theme="light"] overrides it.
+   data-theme is set before React mounts (see public/index.html) to avoid a flash. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0d0c;
+  --bg-raised: #171615;
+  --bg-raised-2: #1d1c1a;
+  --ink: #f1ede5;
+  --ink-soft: #c9c4ba;
+  --muted: #8a857c;
+  --line: rgba(241, 237, 229, 0.09);
+  --line-strong: rgba(241, 237, 229, 0.16);
+  --accent: #ff6a3d;
+  --accent-ink: #1a0d08;
+  --glow-core: rgba(255, 128, 64, 0.8);
+  --glow: rgba(255, 106, 61, 0.42);
+  --grid: rgba(241, 237, 229, 0.045);
+  --grid-faint: rgba(241, 237, 229, 0.02);
+  --grain: 0.25;
+  --logo-bg: #f3f1eb;
+  --logo-fg: #171916;
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+
+  --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --bg-raised: #fbf9f4;
+  --bg-raised-2: #efebe2;
+  --ink: #171512;
+  --ink-soft: #3d3a34;
+  --muted: #77726a;
+  --line: rgba(23, 21, 18, 0.1);
+  --line-strong: rgba(23, 21, 18, 0.18);
+  --accent: #e8542a;
+  --accent-ink: #1a0d08;
+  --glow-core: rgba(255, 176, 72, 0.95);
+  --glow: rgba(255, 140, 70, 0.5);
+  --grid: rgba(23, 21, 18, 0.06);
+  --grid-faint: rgba(23, 21, 18, 0.028);
+  --grain: 0.1;
+  --logo-bg: #171512;
+  --logo-fg: #f4f1ea;
+  --shadow: 0 30px 60px -34px rgba(60, 40, 20, 0.28);
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 28px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
-::selection { color: var(--paper); background: var(--accent); }
+::selection { color: var(--accent-ink); background: var(--accent); }
