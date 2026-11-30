@@ -386,13 +386,6 @@ em {
   font-size: 14.5px;
   line-height: 1.7;
 }
-.card {
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--bg-raised);
-  box-shadow: var(--shadow);
-}
-
 /* About */
 .about-grid {
   display: grid;
@@ -420,19 +413,27 @@ em {
 }
 
 /* Work */
+/* No box: the piece is set off by an accent rule on top and hairlines,
+   so it sits flush with the rest of the page's text. */
 .featured {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   margin-top: 56px;
-  overflow: hidden;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--line);
 }
 .featured-main {
-  padding: clamp(28px, 3.4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.4vw, 44px) clamp(28px, 3.4vw, 44px) clamp(28px, 3.4vw, 44px) 0;
+}
+.featured-main .faint {
+  margin-top: auto;
+  padding-top: 20px;
 }
 .featured-side {
-  padding: clamp(28px, 3.4vw, 44px);
+  padding: clamp(28px, 3.4vw, 44px) 0 clamp(28px, 3.4vw, 44px) clamp(28px, 3.4vw, 44px);
   border-left: 1px solid var(--line);
-  background: var(--bg-raised-2);
 }
 .featured-tags {
   display: flex;
@@ -465,36 +466,20 @@ em {
   50% { opacity: 0.3; }
 }
 .featured-title {
-  margin: 10px 0 16px;
-  /* stays below the section headings so it reads as a card title */
-  font-size: clamp(34px, 3.4vw, 46px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  margin: 14px 0 18px;
+  /* serif ties it to the hero name; size stays below the section titles */
+  font-family: var(--serif);
+  font-size: clamp(40px, 4vw, 56px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
 }
 .featured-desc {
   max-width: 520px;
-  margin: 0;
+  margin: 0 0 28px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.7;
-}
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 28px 0 20px;
-  padding: 0;
-  list-style: none;
-}
-.chip-row li {
-  padding: 7px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--ink-soft);
-  font: 400 10.5px/1.2 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 .arrow-list {
   margin: 8px 0 0;
@@ -528,7 +513,7 @@ em {
   grid-template-columns: 1.3fr 1fr;
   align-items: end;
   gap: 32px clamp(40px, 8vw, 110px);
-  margin-top: clamp(88px, 10vw, 130px);
+  margin-top: clamp(56px, 6vw, 80px);
   padding-bottom: 56px;
   border-bottom: 1px solid var(--line);
 }
@@ -557,12 +542,6 @@ em {
 }
 .practice-head > p {
   max-width: 330px;
-}
-.practice-head h3 {
-  margin: 0;
-  font-size: clamp(22px, 2.2vw, 28px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
 }
 
 /* Row list: practice projects + experience */
@@ -738,6 +717,7 @@ a.row-link:hover .row-cta span {
     grid-template-columns: 1fr;
   }
   .featured-side {
+    padding-left: 0;
     border-left: 0;
     border-top: 1px solid var(--line);
   }

@@ -6,18 +6,18 @@ const roles = [
     role: "Software Engineer",
     company: "SupportSeller",
     description:
-      "Developing and maintaining production SaaS features across frontend and backend, including browser automation, platform integrations, account management, and application data.",
+      "Full-stack engineer on Tiksender, building features from UI to database.",
     current: true,
   },
   {
     dates: "Feb 2024 — Apr 2024",
-    role: "Software Development Intern",
+    role: "Frontend Engineer Intern",
     company: "PT. Metaversal Teknologi Digital",
     description: "Professional internship experience in software development.",
   },
   {
     dates: "Nov 2023 — Feb 2024",
-    role: "Software Development Intern",
+    role: "Frontend Engineer Intern",
     company: "Nino911",
     description: "Professional internship experience in software development.",
   },
@@ -31,9 +31,9 @@ export default function Experience() {
           <div>
             <p className="kicker">03 — Experience</p>
             <h2 className="section-title">
-              Learning through
+              Where I’ve
               <br />
-              <em>real products.</em>
+              <em>worked.</em>
             </h2>
           </div>
         </Reveal>

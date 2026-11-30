@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="site-footer" id="contact">
       <div className="container">
         <Reveal>
-          <p className="kicker">Have a product problem to solve?</p>
+          <p className="kicker">Have something to build?</p>
           <h2 className="footer-title">
             Let’s make it <em>work.</em>
           </h2>

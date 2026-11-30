@@ -21,15 +21,12 @@ export default function About() {
 
           <Reveal className="about-copy" delay={160}>
             <p>
-              I enjoy understanding how a product works, finding the practical
-              problem to solve, and carrying a feature from its first
-              requirement through implementation and production. My day-to-day
-              work crosses frontend, backend, databases, and integrations.
+              I like knowing why a feature exists before I build it, then
+              carrying it from the first requirement all the way to release.
             </p>
             <p>
-              I value clear, maintainable solutions that fit the product need.
-              I’m continuing to deepen my engineering fundamentals while
-              building useful software with a team.
+              Right now I’m working with a product team and still
+              sharpening my fundamentals along the way.
             </p>
           </Reveal>
         </div>

@@ -1,7 +1,7 @@
 import Reveal from "../../components/Reveal";
 
 const contributions = [
-  "Full-stack product features",
+  "End-to-end features, UI to database",
   "Browser automation and Chrome extensions",
   "Backend integrations with platform APIs",
   "Subscription and account management",
@@ -34,7 +34,7 @@ const practiceProjects = [
     title: "Rlestate",
     label: "Property listings",
     description:
-      "A real estate website for browsing property listings and details.",
+      "A real estate site for browsing homes by location and price.",
     link: "https://rlestate.netlify.app",
   },
 ];
@@ -47,41 +47,35 @@ export default function Project() {
           <div>
             <p className="kicker">02 — Selected work · 2024—now</p>
             <h2 className="section-title">
-              Software shaped
+              Shipping, and
               <br />
-              <em>around people.</em>
+              <em>learning as I go.</em>
             </h2>
           </div>
           <p className="section-summary">
-            Product features and independent builds, approached with the same
-            question: what does this need to do for the person using it?
+            One question behind everything I build: what does this need to do
+            for the person using it?
           </p>
         </Reveal>
 
-        <Reveal className="card featured" delay={80}>
+        <Reveal className="featured" delay={80}>
           <div className="featured-main">
             <div className="featured-tags">
               <span className="badge">
                 <span className="badge-dot" aria-hidden="true" /> Current
-                product
               </span>
               <span className="mono-label">SaaS / Seller tools</span>
             </div>
-            <p className="mono-label">SupportSeller · Software Engineer</p>
-            <h3 className="featured-title">Tiksender</h3>
+            <h3 className="featured-title">
+              <em>Tiksender</em>
+            </h3>
             <p className="featured-desc">
               A SaaS product for TikTok Shop and Shopee seller workflows,
               helping sellers discover, connect with, and manage creator
               partnerships.
             </p>
-            <ul className="chip-row">
-              <li>Frontend</li>
-              <li>Backend</li>
-              <li>Integrations</li>
-              <li>Product engineering</li>
-            </ul>
             <p className="mono-label faint">
-              Company product · Details kept high level
+              Company work · Details kept high level
             </p>
           </div>
           <div className="featured-side">
@@ -96,15 +90,14 @@ export default function Project() {
 
         <Reveal className="curiosity">
           <div>
-            <p className="kicker">— Technical curiosity</p>
+            <p className="kicker">Technical curiosity</p>
             <h3 className="serif-heading">
               <em>Always exploring how things work.</em>
             </h3>
           </div>
           <p>
-            From understanding unfamiliar systems to navigating technical
-            constraints, I enjoy exploring different areas of engineering and
-            turning what I learn into practical implementations.
+            I like getting under the hood of unfamiliar tools and systems, then
+            using what I learn in what I build.
           </p>
         </Reveal>
 
@@ -112,11 +105,12 @@ export default function Project() {
           <Reveal className="practice-head">
             <div>
               <p className="kicker">Early builds · 2024</p>
-              <h3>Earlier practice projects</h3>
+              <h3 className="serif-heading">
+                <em>Earlier practice projects.</em>
+              </h3>
             </div>
             <p>
-              Smaller independent builds, from before professional product
-              work, made to learn by making.
+              Where it started, before my first role.
             </p>
           </Reveal>
 
