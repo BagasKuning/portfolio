@@ -29,7 +29,7 @@ export default function StackDrawer() {
     <>
       <button
         type="button"
-        className="nav-text-button"
+        className="pill-button pill-button-outline"
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
       >

@@ -42,7 +42,6 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
-          <StackDrawer />
           <button
             type="button"
             className="icon-button theme-toggle"
@@ -53,6 +52,7 @@ export default function Navbar() {
             <i className="bi bi-sun theme-icon-sun" aria-hidden="true" />
             <i className="bi bi-moon-stars theme-icon-moon" aria-hidden="true" />
           </button>
+          <StackDrawer />
           <a
             className="pill-button"
             href="/cv_dwi-bagaskara.pdf"

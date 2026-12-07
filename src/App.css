@@ -93,18 +93,6 @@ em {
   gap: 12px;
   justify-self: end;
 }
-.nav-text-button {
-  padding: 6px 4px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 14px;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.nav-text-button:hover {
-  color: var(--ink);
-}
 .icon-button {
   position: relative;
   flex: none;
@@ -159,6 +147,24 @@ em {
 .pill-button:hover {
   transform: translateY(-1px);
   box-shadow: 0 10px 30px -10px var(--glow);
+}
+/* Same footprint as the filled pill: the 1px border is taken out of the
+   padding so the two sit at equal height side by side. */
+.pill-button-outline {
+  padding: 6px 15px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.pill-button-outline:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 /* ───────────── Stack drawer ───────────── */
