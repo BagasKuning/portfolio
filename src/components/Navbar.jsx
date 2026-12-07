@@ -1,4 +1,5 @@
 import useTheme from "../hooks/useTheme";
+import StackDrawer from "./StackDrawer";
 
 const links = [
   { href: "#about", label: "About" },
@@ -41,9 +42,10 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <StackDrawer />
           <button
             type="button"
-            className="theme-toggle"
+            className="icon-button theme-toggle"
             onClick={() => setTheme(nextTheme)}
             aria-label={`Switch to ${nextTheme} theme`}
             title={`Switch to ${nextTheme} theme`}

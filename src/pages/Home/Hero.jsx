@@ -5,18 +5,21 @@ const NAME = "DWI BAGASKARA";
 export default function Hero() {
   const artRef = useRef(null);
 
-  // The painting's layers drift slightly toward the pointer. Written to CSS
-  // variables inside rAF so React never re-renders on mouse move.
+  // Two parallax inputs, both written to CSS variables inside rAF so React
+  // never re-renders: the layers lean toward the pointer (--px/--py) and
+  // sink at different speeds as the page scrolls (--sy). Scroll is the one
+  // that reaches touch devices, where there is no hover.
   useEffect(() => {
     const art = artRef.current;
     if (!art) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return undefined;
     }
-    let frame = 0;
+    let pointerFrame = 0;
+    let scrollFrame = 0;
     const onMove = (event) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = requestAnimationFrame(() => {
         const rect = art.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
         const y = (event.clientY - rect.top) / rect.height - 0.5;
@@ -24,10 +27,23 @@ export default function Hero() {
         art.style.setProperty("--py", y.toFixed(3));
       });
     };
+    const onScroll = () => {
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(() => {
+        // Nothing to draw once the painting has scrolled out of view.
+        if (art.getBoundingClientRect().bottom < 0) return;
+        art.style.setProperty("--sy", Math.round(window.scrollY));
+      });
+    };
     art.addEventListener("pointermove", onMove);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // Covers a reload that restores a scrolled position.
+    onScroll();
     return () => {
-      cancelAnimationFrame(frame);
+      cancelAnimationFrame(pointerFrame);
+      cancelAnimationFrame(scrollFrame);
       art.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -52,10 +68,10 @@ export default function Hero() {
             <span className="art-layer art-sky" />
             <span className="art-layer art-sun" />
             <span className="art-layer art-cloud" />
+            <span className="art-layer art-stroke" />
             <span className="art-layer art-hill-back" />
             <span className="art-layer art-hill-mid" />
             <span className="art-layer art-hill-front" />
-            <span className="art-layer art-stroke" />
             <span className="art-grain" />
           </div>
           <figcaption>
