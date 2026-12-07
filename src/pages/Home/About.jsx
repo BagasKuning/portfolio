@@ -7,9 +7,9 @@ export default function About() {
         <Reveal>
           <p className="kicker">01 — About me</p>
           <h2 className="section-title">
-            Engineering with the whole
+            From the first line of code
             <br />
-            product <em>in mind.</em>
+            <em>to the people.</em>
           </h2>
         </Reveal>
 

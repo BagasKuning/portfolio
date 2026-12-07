@@ -372,6 +372,8 @@ em {
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.035em;
+  /* Avoids a single orphaned word when a title line wraps on phones. */
+  text-wrap: balance;
 }
 .section-head {
   display: grid;
@@ -481,41 +483,19 @@ em {
   font-size: 15px;
   line-height: 1.7;
 }
-.arrow-list {
+.contribution-list {
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
-.arrow-list li {
-  display: flex;
-  gap: 14px;
+.contribution-list li {
   padding: 17px 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink-soft);
   font-size: 15px;
-  transition:
-    transform 0.25s ease,
-    color 0.25s ease;
 }
-.arrow-list li:last-child {
+.contribution-list li:last-child {
   border-bottom: 0;
-}
-.arrow-list li::before {
-  content: "→";
-  color: var(--accent);
-}
-.arrow-list li:hover {
-  color: var(--ink);
-  transform: translateX(4px);
-}
-.curiosity {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: end;
-  gap: 32px clamp(40px, 8vw, 110px);
-  margin-top: clamp(56px, 6vw, 80px);
-  padding-bottom: 56px;
-  border-bottom: 1px solid var(--line);
 }
 .serif-heading {
   margin: 0;
@@ -523,7 +503,6 @@ em {
   font-weight: 400;
   line-height: 1.05;
 }
-.curiosity > p,
 .practice-head > p {
   max-width: 440px;
   margin: 0 0 4px;
@@ -558,9 +537,6 @@ em {
   gap: 24px;
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
-  transition:
-    padding 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    background-color 0.35s ease;
 }
 .row-title {
   font-size: 16.5px;
@@ -594,17 +570,122 @@ em {
 .row-cta span {
   display: inline-block;
   color: var(--accent);
-  transition: transform 0.25s ease;
 }
-a.row-link:hover {
-  padding-inline: 16px;
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
+
+/* Practice list: an indexed table whose rows reveal a shared preview on hover. */
+.practice-list {
+  position: relative;
+  margin-top: 32px;
 }
-a.row-link:hover .row-title {
+.practice-list .row-list {
+  margin-top: 0;
+}
+.practice-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 0.6fr) auto;
+  align-items: baseline;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.4s ease;
+}
+.practice-index {
+  color: var(--muted);
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.1em;
+}
+.practice-title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.1;
+}
+.practice-row .row-desc {
+  display: none;
+}
+.practice-arrow {
+  justify-self: end;
   color: var(--accent);
+  font-size: 18px;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-a.row-link:hover .row-cta span {
-  transform: translate(2px, -2px);
+.practice-preview {
+  display: none;
+}
+
+/* The preview only exists where a pointer can hover and the list is wide
+   enough to sit beside it; touch and narrow layouts fall back to plain rows
+   with the description shown instead. */
+@media (hover: hover) and (min-width: 961px) {
+  .practice-preview {
+    position: absolute;
+    top: 50%;
+    /* Left of centre so it sits in the gap between the title and category
+       columns instead of covering the category text. */
+    left: 46%;
+    z-index: 1;
+    display: block;
+    width: min(40%, 480px);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.96);
+    pointer-events: none;
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .practice-preview img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .practice-preview img.is-active {
+    opacity: 1;
+  }
+  .practice-list.is-previewing .practice-preview {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .practice-list.is-previewing .practice-row {
+    opacity: 0.12;
+  }
+  /* The active row sits above the preview so its text stays readable where
+     the two overlap. */
+  .practice-list.is-previewing .practice-row.is-active {
+    z-index: 2;
+    opacity: 1;
+  }
+  .practice-row.is-active .practice-arrow {
+    transform: translate(3px, -3px);
+  }
+}
+@media (hover: none), (max-width: 960px) {
+  .practice-row {
+    grid-template-columns: 40px 1fr auto;
+    grid-template-areas:
+      "index title arrow"
+      ". label label"
+      ". desc desc";
+    gap: 6px 16px;
+  }
+  .practice-index { grid-area: index; }
+  .practice-title { grid-area: title; }
+  .practice-row .row-label { grid-area: label; }
+  .practice-row .row-desc {
+    display: block;
+    grid-area: desc;
+  }
+  .practice-arrow { grid-area: arrow; }
 }
 .experience-row {
   grid-template-columns: minmax(150px, 0.8fr) minmax(200px, 1.1fr) 2fr minmax(80px, auto);
@@ -712,8 +793,7 @@ a.row-link:hover .row-cta span {
     display: none;
   }
   .about-grid,
-  .featured,
-  .curiosity {
+  .featured {
     grid-template-columns: 1fr;
   }
   .featured-side {
