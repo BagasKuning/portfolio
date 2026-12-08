@@ -64,7 +64,7 @@ export default function Project() {
     setPreview((current) => ({ ...current, open: false }));
 
   return (
-    <section className="section section-tight" id="work">
+    <section className="section section-work" id="work">
       <div className="container">
         <Reveal className="section-head">
           <div>
@@ -90,7 +90,7 @@ export default function Project() {
               <span className="mono-label">SaaS / Seller tools</span>
             </div>
             <h3 className="featured-title">
-              <em>Tiksender</em>
+              <em>Supportseller</em>
             </h3>
             <p className="featured-desc">
               A SaaS product for TikTok Shop and Shopee seller workflows,

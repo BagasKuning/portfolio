@@ -4,15 +4,15 @@ const roles = [
   {
     dates: "Nov 2024 — Now",
     role: "Software Engineer",
-    company: "SupportSeller",
+    company: "Supportseller",
     description:
-      "Full-stack engineer on Tiksender, building features from UI to database.",
+      "Full-stack engineer, building features from UI to database.",
     current: true,
   },
   {
     dates: "Feb 2024 — Apr 2024",
     role: "Frontend Engineer Intern",
-    company: "PT. Metaversal Teknologi Digital",
+    company: "Metaversal Teknologi Digital",
     description: "Professional internship experience in software development.",
   },
   {

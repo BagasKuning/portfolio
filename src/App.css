@@ -543,6 +543,11 @@ html:has(.stack-drawer[open]) {
 .section-tight {
   padding-top: clamp(40px, 5vw, 64px);
 }
+/* Between tight and the full section padding: Work follows About's snug
+   bottom, so tight alone left the two headings crowded together. */
+.section-work {
+  padding-top: clamp(72px, 8vw, 112px);
+}
 /* keeps About and Work reading as one flow instead of two far-apart blocks */
 .section-snug-bottom {
   padding-bottom: clamp(32px, 4vw, 56px);
@@ -596,14 +601,12 @@ html:has(.stack-drawer[open]) {
 }
 
 /* Work */
-/* No box: the piece is set off by an accent rule on top and hairlines,
-   so it sits flush with the rest of the page's text. */
+/* No box and no rules: the piece sits flush with the rest of the page's
+   text, separated only by spacing. */
 .featured {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   margin-top: 56px;
-  border-top: 2px solid var(--accent);
-  border-bottom: 1px solid var(--line);
 }
 .featured-main {
   display: flex;
