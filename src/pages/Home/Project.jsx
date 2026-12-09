@@ -1,9 +1,9 @@
 import { useState } from "react";
-import Reveal from "../../components/Reveal";
 import ccornerPreview from "../../assets/practice/ccorner.jpg";
 import dashviewPreview from "../../assets/practice/dashview.jpg";
 import drivedealPreview from "../../assets/practice/drivedeal.jpg";
 import rlestatePreview from "../../assets/practice/rlestate.jpg";
+import Reveal from "../../components/Reveal";
 
 const contributions = [
   "End-to-end features, UI to database",
@@ -41,8 +41,7 @@ const practiceProjects = [
   {
     title: "Rlestate",
     label: "Property listings",
-    description:
-      "A real estate site for browsing homes by location and price.",
+    description: "A real estate site for browsing homes by location and price.",
     link: "https://rlestate.netlify.app",
     preview: rlestatePreview,
   },
@@ -56,9 +55,7 @@ export default function Project() {
   // re-render; this runs on every mousemove over a row.
   const openPreview = (index) =>
     setPreview((current) =>
-      current.open && current.index === index
-        ? current
-        : { index, open: true },
+      current.open && current.index === index ? current : { index, open: true },
     );
   const closePreview = () =>
     setPreview((current) => ({ ...current, open: false }));
@@ -90,7 +87,13 @@ export default function Project() {
               <span className="mono-label">SaaS / Seller tools</span>
             </div>
             <h3 className="featured-title">
-              <em>Supportseller</em>
+              <a
+                href="https://supportseller.com"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <em>Supportseller</em>
+              </a>
             </h3>
             <p className="featured-desc">
               A SaaS product for TikTok Shop and Shopee seller workflows,
@@ -119,9 +122,7 @@ export default function Project() {
                 <em>Earlier practice projects.</em>
               </h3>
             </div>
-            <p>
-              Where it started, before my first role.
-            </p>
+            <p>Where it started, before my first role.</p>
           </Reveal>
 
           <div
